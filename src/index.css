@@ -1,0 +1,494 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+  --bg: #0c0c0c;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(255, 255, 255, 0.15);
+  --text: #ededed;
+  --text-secondary: #999;
+  --text-muted: #666;
+  --accent: #e8e8e8;
+  --accent-light: #fff;
+  --accent-dim: #aaa;
+  --accent-glow: rgba(255, 255, 255, 0.06);
+  --highlight: #4ade80;
+  --highlight-dim: rgba(74, 222, 128, 0.15);
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+  cursor: none;
+}
+
+a, button, [role="button"] {
+  cursor: none;
+}
+
+::selection {
+  background: rgba(74, 222, 128, 0.25);
+  color: white;
+}
+
+/* ============================================
+   NOISE TEXTURE OVERLAY
+   ============================================ */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px;
+}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--highlight);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transition: all 0.15s ease-out;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring.hovering {
+  width: 60px;
+  height: 60px;
+  border-color: var(--highlight);
+  background: rgba(74, 222, 128, 0.05);
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  a, button, [role="button"] { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ============================================
+   SCROLL PROGRESS BAR
+   ============================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--highlight);
+  z-index: 9999;
+  transition: width 0.05s linear;
+  box-shadow: 0 0 10px var(--highlight);
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+.section {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8rem 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .section { padding: 5rem 1rem; }
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--highlight);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .section-title { font-size: 2rem; }
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 28rem;
+  line-height: 1.7;
+}
+
+/* ============================================
+   HORIZONTAL RULE / SECTION DIVIDER
+   ============================================ */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   CARDS — minimal with tilt glow
+   ============================================ */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+/* ============================================
+   BADGE — minimal
+   ============================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.2s;
+}
+
+.badge:hover {
+  border-color: var(--highlight);
+  color: var(--highlight);
+  background: var(--highlight-dim);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  cursor: none;
+  transition: all 0.25s;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(255,255,255,0.1);
+  transform: scale(1.02);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  cursor: none;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+
+.btn-ghost:hover {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee-container {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================
+   CODE BLOCK STYLE
+   ============================================ */
+.code-block {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  overflow: hidden;
+}
+
+.code-block .code-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.code-block .code-header .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.code-block .code-body {
+  padding: 1.25rem;
+  overflow-x: hidden;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .code-block {
+    font-size: 0.6875rem;
+  }
+  .code-block .line-num {
+    min-width: 1.25rem;
+    margin-right: 0.75rem;
+  }
+}
+
+.code-block .line-num {
+  color: var(--text-muted);
+  user-select: none;
+  min-width: 2rem;
+  display: inline-block;
+  text-align: right;
+  margin-right: 1.5rem;
+}
+
+.code-block .keyword { color: #c084fc; }
+.code-block .string { color: #4ade80; }
+.code-block .comment { color: #525252; font-style: italic; }
+.code-block .property { color: #60a5fa; }
+.code-block .punctuation { color: #666; }
+.code-block .value { color: #fbbf24; }
+
+/* ============================================
+   HORIZONTAL SCROLL PROJECTS
+   ============================================ */
+.projects-scroll {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.projects-scroll::-webkit-scrollbar { display: none; }
+
+.project-card {
+  min-width: 380px;
+  max-width: 420px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 640px) {
+  .project-card {
+    min-width: 300px;
+    max-width: 340px;
+  }
+}
+
+/* ============================================
+   MAGNETIC EFFECT UTILITY
+   ============================================ */
+.magnetic {
+  transition: transform 0.2s ease-out;
+}
+
+/* ============================================
+   TECH ORBIT
+   ============================================ */
+.tech-orbit {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  animation: orbit-spin 60s linear infinite;
+}
+
+.tech-orbit span {
+  animation: orbit-counter-spin 60s linear infinite;
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+/* ============================================
+   STAGGER REVEAL
+   ============================================ */
+@keyframes char-reveal {
+  from { opacity: 0; transform: translateY(12px) rotateX(-20deg); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); filter: blur(0); }
+}
+
+/* ============================================
+   GEOMETRIC FLOAT
+   ============================================ */
+@keyframes geo-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-20px) rotate(5deg); }
+  66% { transform: translateY(-35px) rotate(-3deg); }
+}
+
+/* ============================================
+   TEXT GRADIENT SHIMMER
+   ============================================ */
+.shimmer-text {
+  background: linear-gradient(
+    120deg,
+    var(--text-muted) 0%,
+    var(--text) 25%,
+    var(--highlight) 50%,
+    var(--text) 75%,
+    var(--text-muted) 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 200% center; }
+  50% { background-position: -200% center; }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2a2a; }
+
+/* ============================================
+   LIGHT MODE
+   ============================================ */
+[data-theme="light"] {
+  --bg: #fafafa;
+  --bg-card: rgba(0, 0, 0, 0.025);
+  --bg-card-hover: rgba(0, 0, 0, 0.05);
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.15);
+  --text: #111;
+  --text-secondary: #555;
+  --text-muted: #888;
+  --accent: #111;
+  --accent-light: #000;
+  --highlight: #16a34a;
+  --highlight-dim: rgba(22, 163, 74, 0.1);
+}
+
+[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+[data-theme="light"] .noise { opacity: 0.02; }
+
+[data-theme="light"] .cursor-dot { background: var(--highlight); }
+
+[data-theme="light"] .btn-primary {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ============================================
+   3D UTILS
+   ============================================ */
+.perspective-1000 { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
