@@ -171,6 +171,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: 'Portfolio v3',
+    tagline: 'Interactive Developer Portfolio',
+    description: 'My personal portfolio featuring 3D parallax effects, a custom bento grid layout, and a high-performance React architecture. Built with framer-motion for smooth transitions and Tailwind v4 for styling.',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+    github: 'https://github.com/dibyam-jalan27/portfolio-v3',
+    demo: 'https://portfolio-v3.vercel.app',
+    featured: true,
+  },
+  {
     name: 'Discord Clone',
     tagline: 'Real-time Messaging Application',
     description: 'End-to-end Discord clone with real-time text, audio, and video calling. Supports server management, channel creation, and role-based permissions using Socket.io and LiveKit.',

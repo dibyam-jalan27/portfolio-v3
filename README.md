@@ -1,36 +1,50 @@
-# React + TypeScript + Vite
+# Dibyam Jalan - Portfolio v3
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the source code for my personal portfolio website, built with React, Vite, TailwindCSS, and Framer Motion.
 
-Currently, two official plugins are available:
+## 🚀 Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1.  **Install Dependencies**
+    ```bash
+    npm install
+    ```
 
-## React Compiler
+2.  **Run Development Server**
+    ```bash
+    npm run dev
+    ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📦 Deployment (Vercel)
 
-## Expanding the ESLint configuration
+Since the repository is already initialized locally, follow these steps to deploy:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1.  **Create a New Repository on GitHub**
+    - Go to [GitHub.new](https://github.new)
+    - Name it `portfolio-v3` (or similar)
+    - Do **not** initialize with README/gitignore (keep it empty)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2.  **Push Code**
+    Run these commands in your terminal:
+    ```bash
+    git remote add origin https://github.com/dibyam-jalan27/portfolio-v3.git
+    git push -u origin main
+    ```
+    *(Replace the URL if you named it differently)*
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
+3.  **Deploy to Vercel**
+    - Go to [Vercel Dashboard](https://vercel.com/dashboard)
+    - Click **"Add New Project"**
+    - Import from **GitHub**
+    - Select your `portfolio-v3` repo
+    - Click **"Deploy"**
+
+Everything is configured to work out of the box!
+    tseslint.configs.recommendedTypeChecked,
       // Alternatively, use this for stricter rules
       tseslint.configs.strictTypeChecked,
       // Optionally, add this for stylistic rules
       tseslint.configs.stylisticTypeChecked,
 
-      // Other configs...
     ],
     languageOptions: {
       parserOptions: {
