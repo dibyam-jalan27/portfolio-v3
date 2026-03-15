@@ -22,7 +22,7 @@ export default function About() {
     { num: 3, content: <><span className="keyword">const</span> <span className="property">dibyam</span> <span className="punctuation">= {'{'}</span></> },
     { num: 4, content: <>&nbsp;&nbsp;<span className="property">location</span><span className="punctuation">:</span> <span className="string">"{personal.location}"</span><span className="punctuation">,</span></> },
     { num: 5, content: <>&nbsp;&nbsp;<span className="property">role</span><span className="punctuation">:</span> <span className="string">"App Engineer @ Swiss Re"</span><span className="punctuation">,</span></> },
-    { num: 6, content: <>&nbsp;&nbsp;<span className="property">education</span><span className="punctuation">:</span> <span className="string">"B.Tech, MIT Manipal"</span><span className="punctuation">,</span></> },
+    { num: 6, content: <>&nbsp;&nbsp;<span className="property">education</span><span className="punctuation">:</span> <span className="string">"B.Tech, SVNIT Surat"</span><span className="punctuation">,</span></> },
     { num: 7, content: <>&nbsp;&nbsp;<span className="property">technologies</span><span className="punctuation">:</span> <span className="value">{totalSkills}</span><span className="punctuation">,</span></> },
     { num: 8, content: <>&nbsp;&nbsp;<span className="property">coffee</span><span className="punctuation">:</span> <span className="value">Infinity</span><span className="punctuation">,</span></> },
     { num: 9, content: <><span className="punctuation">{'}'}</span><span className="punctuation">;</span></> },
